@@ -18,7 +18,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
-import { $ } from 'bun'
+import { $, Glob } from 'bun'
+import { rewriteLinks } from './docs-links'
 import { LIBRARIES, type Library } from './libraries'
 import { collectApi, renderApiMarkdown, resolveModuleRoot } from './zig-api'
 
@@ -126,12 +127,22 @@ async function buildOne(lib: Library): Promise<boolean> {
   // outside GitHub.
   const readmePath = ['README.md', 'readme.md'].map(f => join(src, f)).find(existsSync)
   const readme = readmePath ? readFileSync(readmePath, 'utf8') : ''
+  // The same listing BunPress uses to decide what is a page: no dot directories.
+  const staged = new Set([...new Glob('**/*.md').scanSync({ cwd: stage, onlyFiles: true })])
+  for (const page of staged) {
+    const file = join(stage, page)
+    writeFileSync(file, rewriteLinks(readFileSync(file, 'utf8'), {
+      repo: lib.repo, sourcePath: `docs/${page}`, stagePath: page, pages: staged,
+    }))
+  }
+
   const intro = readme
     .replace(/<p align="center">[\s\S]*?<\/p>/g, '')
     .replace(/<h1 align="center">([\s\S]*?)<\/h1>/g, '# $1')
     .replace(/<div align="center">[\s\S]*?<\/div>/g, '')
     .trim()
-  writeFileSync(join(stage, 'index.md'), intro || `# ${lib.name}\n\n${lib.tagline}\n`)
+  const index = rewriteLinks(intro, { repo: lib.repo, sourcePath: 'README.md', stagePath: 'index.md', pages: staged })
+  writeFileSync(join(stage, 'index.md'), index || `# ${lib.name}\n\n${lib.tagline}\n`)
 
   // install.md — every fact here is read out of build.zig.zon / build.zig, so
   // it cannot claim a module name or Zig version the library does not have.
