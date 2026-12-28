@@ -13,47 +13,68 @@ Every project is written in **pure Zig**, has **zero external dependencies** unl
 
 > *“Batteries for Zig. Use what you need, compose what you want.”*
 
-### A few highlights...
+### The libraries
 
 #### Runtime & Engines
 
-* [zig-js](https://github.com/zig-utils/zig-js) - A pure Zig JavaScript engine with WebAssembly, JIT compilation, a JavaScriptCore-shaped C API, and no GIL.
-* [zig-gc](https://github.com/zig-utils/zig-gc) - A precise tri-color mark-sweep garbage collector with generic embedder bindings and optional compaction.
+* [zig-js](https://github.com/zig-utils/zig-js) - A pure Zig JavaScript engine with WebAssembly, a JIT, no GIL, and a JavaScriptCore-shaped C API. Passes its configured test262 corpus, 53,175 of 53,175.
+* [zig-gc](https://github.com/zig-utils/zig-gc) - A precise tri-color mark-sweep garbage collector, generic over an embedder binding. Non-moving by default, with opt-in compaction.
+
+#### AI & Media
+
+* [zig-ocr](https://github.com/zig-utils/zig-ocr) - OCR and handwriting recognition with a built-in trainer. Reads Kraken and Tesseract models, and exports hOCR, ALTO, and PageXML.
+* [zig-speech-recognition](https://github.com/zig-utils/zig-speech-recognition) - Speech-to-text that loads Whisper models directly, with streaming, word timestamps, LoRA training, and an OpenAI-compatible server.
+* [zig-audio](https://github.com/zig-utils/zig-audio) - Audio codecs, DSP, FFT, and resampling. Reads WAV, FLAC, MP3, Ogg, M4A, WebM, and more.
+* [zig-video](https://github.com/zig-utils/zig-video) - Video containers, codecs, filters, color, subtitles, and streaming in one library.
+* [zig-camera](https://github.com/zig-utils/zig-camera) - Raspberry Pi 5 camera capture and recording on top of libcamera, with a TypeScript/Bun API. *Not yet measured on physical hardware.*
+
+#### Search & Maps
+
+* [zig-search](https://github.com/zig-utils/zig-search) - A disk-first full-text and vector search engine that also speaks the Typesense and Meilisearch HTTP APIs. Runs as a server or embeds in Zig, C, and Bun.
+* [zig-search-engine](https://github.com/zig-utils/zig-search-engine) - A typed client layer for search servers: declare a collection as a schema and a driver builds it. *Typesense first.*
+* [zig-routing](https://github.com/zig-utils/zig-routing) - A port of the Valhalla routing engine, aiming for the same HTTP API at higher speed. *In early development.*
+
+#### Networking
+
+* [zig-http](https://github.com/zig-utils/zig-http) - An HTTP/1.1 server with one event loop per worker thread, in-place parsing, and no allocation once warm.
+* [zig-tls](https://github.com/zig-utils/zig-tls) - TLS 1.3 and 1.2 for clients and servers, with post-quantum key exchange, non-blocking I/O, STARTTLS, and session resumption.
+* [zig-sftp](https://github.com/zig-utils/zig-sftp) - An SFTP v3 server library and CLI with strict path confinement. Plugs into OpenSSH as a subsystem.
 
 #### Security
 
-* [zig-waf](https://github.com/zig-utils/zig-waf) - An embeddable web application firewall with OWASP CRS 4 compatibility and integrations for Nginx, Caddy, Envoy, and HAProxy.
-* [zig-tls](https://github.com/zig-utils/zig-tls) - Pure Zig TLS 1.3 and 1.2 for clients and servers, with non-blocking I/O, STARTTLS, session resumption, and optional 0-RTT.
-* [zig-injection](https://github.com/zig-utils/zig-injection) - Allocation-free SQL injection and XSS detection compatible with libinjection 4.
+* [zig-anti-virus](https://github.com/zig-utils/zig-anti-virus) - A low-memory anti-malware engine and daemon that reads ClamAV signatures and speaks the clamd protocol. *Release candidate.*
+* [zig-waf](https://github.com/zig-utils/zig-waf) - An embeddable web application firewall built around OWASP CRS 4, with Nginx, Caddy, Envoy, and HAProxy integrations. *Pre-alpha.*
+* [zig-injection](https://github.com/zig-utils/zig-injection) - Allocation-free SQL injection and XSS detection, targeting libinjection 4 behavior. Zig and C APIs.
 
 #### Text & Data
 
-* [zig-regex](https://github.com/zig-utils/zig-regex) - A regex engine combining a linear-time Thompson NFA with support for lookaround, backreferences, and named groups.
-* [zig-xml](https://github.com/zig-utils/zig-xml) - A small XML and HTML tokenizer built for untrusted markup, with HTML5 character-reference decoding and no XXE.
-* [zig-search-engine](https://github.com/zig-utils/zig-search-engine) - Typed search-engine integrations for Zig services. *Typesense first.*
-* [zig-faker](https://github.com/zig-utils/zig-faker) - Reproducible fake data across more than 20 categories and 55 locales.
+* [zig-regex](https://github.com/zig-utils/zig-regex) - A linear-time Thompson NFA paired with a backtracking engine for lookaround, backreferences, and named groups.
+* [zig-xml](https://github.com/zig-utils/zig-xml) - A lenient, allocation-light XML and HTML tokenizer for untrusted markup, with HTML5 character-reference decoding.
+* [zig-mime](https://github.com/zig-utils/zig-mime) - A streaming, allocation-free MIME parser that tolerates the malformed input real mail and uploads contain.
+* [zig-faker](https://github.com/zig-utils/zig-faker) - Realistic, reproducible fake data across more than 20 categories and 55 locales.
 
 #### Application Development
 
 * [zig-cli](https://github.com/zig-utils/zig-cli) - Type-safe, compile-time validated command-line interfaces with routing, help output, and interactive prompts.
-* [zig-config](https://github.com/zig-utils/zig-config) - A typed configuration loader for files, environment variables, and defaults.
-* [zig-error-handling](https://github.com/zig-utils/zig-error-handling) - A zero-overhead `Result(T, E)` type with mapping, chaining, and pattern matching.
+* [zig-config](https://github.com/zig-utils/zig-config) - A typed configuration loader that deep-merges files, environment variables, and defaults.
+* [zig-css](https://github.com/zig-utils/zig-css) - Tailwind-compatible utility classes to CSS in one native binary, with a CSS parser and minifier.
+* [zig-error-handling](https://github.com/zig-utils/zig-error-handling) - A `Result(T, E)` type with mapping, chaining, and pattern matching, at no runtime cost.
 
 #### Wearables
 
-* [zig-oura](https://github.com/zig-utils/zig-oura) - Native Oura BLE authentication, lossless history sync, and raw event decoding, with C, Swift, and portable TypeScript bindings. Experimental Ring 3/4/5 interoperability; hardware validation is still required.
-* [zig-garmin](https://github.com/zig-utils/zig-garmin) - Garmin BLE framing, GFDI file transfer, and telemetry decoding, with native and portable bindings.
+* [zig-oura](https://github.com/zig-utils/zig-oura) - Oura Ring BLE authentication, lossless history sync, and event decoding, with C, Swift, and TypeScript bindings. *Experimental; hardware validation is still required.*
+* [zig-garmin](https://github.com/zig-utils/zig-garmin) - Garmin BLE framing, GFDI file transfer, and telemetry decoding, with a TypeScript session client. *Experimental; hardware validation is still required.*
 
 #### Testing & Benchmarking
 
-* [zig-test-framework](https://github.com/zig-utils/zig-test-framework) - Jest and Vitest-style testing with matchers, mocks, spies, snapshots, coverage, watch mode, and multiple reporters.
+* [zig-test-framework](https://github.com/zig-utils/zig-test-framework) - Jest and Vitest-style testing with matchers, mocks, snapshots, coverage, and watch mode.
 * [zig-benchmarks](https://github.com/zig-utils/zig-benchmarks) - High-precision benchmarking with percentile statistics and clean terminal output.
 
 #### Release Tooling
 
-* [zig-bump](https://github.com/zig-utils/zig-bump) - Update versions in `build.zig.zon`, with optional commits, tags, and pushes.
-* [zig-changelog](https://github.com/zig-utils/zig-changelog) - Generate changelogs from conventional commits.
-* [zig-starter](https://github.com/zig-utils/zig-starter) - A production-ready Zig project template with testing, configuration, benchmarking, and releases included.
+* [zig-bump](https://github.com/zig-utils/zig-bump) - Bump the version in `build.zig.zon`, with optional commit, tag, and push.
+* [zig-changelog](https://github.com/zig-utils/zig-changelog) - Generate changelogs from conventional commits, as a library or a CLI.
+* [zig-starter](https://github.com/zig-utils/zig-starter) - A library template with tests, a C ABI, a Bun binding, and prebuilt releases already set up.
 
 ### Getting started
 
