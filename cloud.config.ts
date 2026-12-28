@@ -70,13 +70,30 @@ const config: CloudConfig = {
         onDemandTlsStaging: false,
         // `main` is an apex, so its www redirect is auto-added; the per-library
         // sites are subdomains and get none.
+
+        // Keep every site behind Cloudflare's proxy. DNS reconciliation alone
+        // creates new records DNS-only, which would expose the box's address.
+        // A new site is proxied once the box serves a certificate for it: the
+        // zone's SSL mode is strict, so proxying sooner answers with a 526.
+        cdn: {
+          provider: 'cloudflare',
+          cloudflare: {
+            // Proxying only. Left unset, these default to rewriting the zone's
+            // settings, adding cache rules and purging on every deploy.
+            settings: {},
+            cache: { enabled: false },
+            purgeOnDeploy: false,
+          },
+        },
       },
     },
 
-    // zig-utils.org is registered and DNS-managed at Porkbun. The deploy
-    // reconciles an A record per site domain → the box IP.
+    // zig-utils.org's DNS is on Cloudflare (CLOUDFLARE_API_TOKEN). The deploy
+    // reconciles the address records of each site domain → the box, and only
+    // warns when the token is missing. Needs ts-cloud 0.9 or newer: older
+    // versions turn the proxy off on every record they update.
     dns: {
-      provider: 'porkbun',
+      provider: 'cloudflare',
       domain: 'zig-utils.org',
     },
   },

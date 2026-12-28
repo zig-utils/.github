@@ -56,6 +56,6 @@ jobs:
       - name: Deploy (production)
         env:
           HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
-          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
-          PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
+          # Zone > DNS > Edit and Zone > Zone > Read on zig-utils.org.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: bunx --bun @stacksjs/ts-cloud deploy --env production --yes
