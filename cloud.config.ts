@@ -78,11 +78,13 @@ const config: CloudConfig = {
         cdn: {
           provider: 'cloudflare',
           cloudflare: {
-            // Proxying only. Left unset, these default to rewriting the zone's
-            // settings, adding cache rules and purging on every deploy.
+            // Left unset, these default to rewriting the zone's settings and
+            // adding cache rules. Both are managed in the dashboard instead.
             settings: {},
             cache: { enabled: false },
-            purgeOnDeploy: false,
+            // The zone caches pages at the edge, so clear them or a deploy
+            // stays invisible until they expire. Needs Cache Purge > Purge.
+            purgeOnDeploy: true,
           },
         },
       },
