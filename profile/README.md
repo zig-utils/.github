@@ -1,15 +1,10 @@
 ## About zig-utils
 
-Discover a growing collection of fast, dependency-free libraries and tools for Zig. From JavaScript runtimes and web application firewalls to testing, configuration, and release tooling.
+Fast, focused libraries and tools for Zig, from a JavaScript engine, a search engine, and speech recognition down to the small pieces you reach for every day.
 
-Every project is written in **pure Zig**, has **zero external dependencies** unless stated otherwise, and is **MIT licensed**.
+Everything here is **written in Zig** and **open source**, and avoids third-party dependencies unless noted. Libraries build on each other where it helps, so `zig-js` runs its regular expressions on `zig-regex`.
 
-* Runtime and language infrastructure.
-* Security and networking primitives.
-* Text processing and data utilities.
-* Application development tooling.
-* Testing and benchmarking.
-* Automated releases and changelogs.
+[Website and docs](https://zig-utils.org) · [Discord](https://zig-utils.org/discord)
 
 > *“Batteries for Zig. Use what you need, compose what you want.”*
 
@@ -17,8 +12,8 @@ Every project is written in **pure Zig**, has **zero external dependencies** unl
 
 #### Runtime & Engines
 
-* [zig-js](https://github.com/zig-utils/zig-js) - A pure Zig JavaScript engine with WebAssembly, a JIT, no GIL, and a JavaScriptCore-shaped C API. Passes its configured test262 corpus, 53,175 of 53,175.
-* [zig-gc](https://github.com/zig-utils/zig-gc) - A precise tri-color mark-sweep garbage collector, generic over an embedder binding. Non-moving by default, with opt-in compaction.
+* [zig-js](https://github.com/zig-utils/zig-js) - A pure Zig JavaScript engine with WebAssembly, a JIT, no GIL, and a JavaScriptCore-shaped C API. Passes its configured test262 corpus, 53,175 of 53,175. [Docs](https://js.zig-utils.org)
+* [zig-gc](https://github.com/zig-utils/zig-gc) - A precise tri-color mark-sweep garbage collector, generic over an embedder binding. Non-moving by default, with opt-in compaction. [Docs](https://gc.zig-utils.org)
 
 #### AI & Media
 
@@ -31,34 +26,34 @@ Every project is written in **pure Zig**, has **zero external dependencies** unl
 #### Search & Maps
 
 * [zig-search](https://github.com/zig-utils/zig-search) - A disk-first full-text and vector search engine that also speaks the Typesense and Meilisearch HTTP APIs. Runs as a server or embeds in Zig, C, and Bun.
-* [zig-search-engine](https://github.com/zig-utils/zig-search-engine) - A typed client layer for search servers: declare a collection as a schema and a driver builds it. *Typesense first.*
+* [zig-search-engine](https://github.com/zig-utils/zig-search-engine) - A typed client layer for search servers: declare a collection as a schema and a driver builds it. *Typesense first.* [Docs](https://search-engine.zig-utils.org)
 * [zig-routing](https://github.com/zig-utils/zig-routing) - A port of the Valhalla routing engine, aiming for the same HTTP API at higher speed. *In early development.*
 
 #### Networking
 
 * [zig-http](https://github.com/zig-utils/zig-http) - An HTTP/1.1 server with one event loop per worker thread, in-place parsing, and no allocation once warm.
-* [zig-tls](https://github.com/zig-utils/zig-tls) - TLS 1.3 and 1.2 for clients and servers, with post-quantum key exchange, non-blocking I/O, STARTTLS, and session resumption.
+* [zig-tls](https://github.com/zig-utils/zig-tls) - TLS 1.3 and 1.2 for clients and servers, with post-quantum key exchange, non-blocking I/O, STARTTLS, and session resumption. [Docs](https://tls.zig-utils.org)
 * [zig-sftp](https://github.com/zig-utils/zig-sftp) - An SFTP v3 server library and CLI with strict path confinement. Plugs into OpenSSH as a subsystem.
 
 #### Security
 
 * [zig-anti-virus](https://github.com/zig-utils/zig-anti-virus) - A low-memory anti-malware engine and daemon that reads ClamAV signatures and speaks the clamd protocol. *Release candidate.*
-* [zig-waf](https://github.com/zig-utils/zig-waf) - An embeddable web application firewall built around OWASP CRS 4, with Nginx, Caddy, Envoy, and HAProxy integrations. *Pre-alpha.*
-* [zig-injection](https://github.com/zig-utils/zig-injection) - Allocation-free SQL injection and XSS detection, targeting libinjection 4 behavior. Zig and C APIs.
+* [zig-waf](https://github.com/zig-utils/zig-waf) - An embeddable web application firewall built around OWASP CRS 4, with Nginx, Caddy, Envoy, and HAProxy integrations. *Pre-alpha.* [Docs](https://waf.zig-utils.org)
+* [zig-injection](https://github.com/zig-utils/zig-injection) - Allocation-free SQL injection and XSS detection, targeting libinjection 4 behavior. Zig and C APIs. [Docs](https://injection.zig-utils.org)
 
 #### Text & Data
 
-* [zig-regex](https://github.com/zig-utils/zig-regex) - A linear-time Thompson NFA paired with a backtracking engine for lookaround, backreferences, and named groups.
-* [zig-xml](https://github.com/zig-utils/zig-xml) - A lenient, allocation-light XML and HTML tokenizer for untrusted markup, with HTML5 character-reference decoding.
+* [zig-regex](https://github.com/zig-utils/zig-regex) - A linear-time Thompson NFA paired with a backtracking engine for lookaround, backreferences, and named groups. [Docs](https://regex.zig-utils.org)
+* [zig-xml](https://github.com/zig-utils/zig-xml) - A lenient, allocation-light XML and HTML tokenizer for untrusted markup, with HTML5 character-reference decoding. [Docs](https://xml.zig-utils.org)
 * [zig-mime](https://github.com/zig-utils/zig-mime) - A streaming, allocation-free MIME parser that tolerates the malformed input real mail and uploads contain.
-* [zig-faker](https://github.com/zig-utils/zig-faker) - Realistic, reproducible fake data across more than 20 categories and 55 locales.
+* [zig-faker](https://github.com/zig-utils/zig-faker) - Realistic, reproducible fake data across more than 20 categories and 55 locales. [Docs](https://faker.zig-utils.org)
 
 #### Application Development
 
-* [zig-cli](https://github.com/zig-utils/zig-cli) - Type-safe, compile-time validated command-line interfaces with routing, help output, and interactive prompts.
-* [zig-config](https://github.com/zig-utils/zig-config) - A typed configuration loader that deep-merges files, environment variables, and defaults.
+* [zig-cli](https://github.com/zig-utils/zig-cli) - Type-safe, compile-time validated command-line interfaces with routing, help output, and interactive prompts. [Docs](https://cli.zig-utils.org)
+* [zig-config](https://github.com/zig-utils/zig-config) - A typed configuration loader that deep-merges files, environment variables, and defaults. [Docs](https://config.zig-utils.org)
 * [zig-css](https://github.com/zig-utils/zig-css) - Tailwind-compatible utility classes to CSS in one native binary, with a CSS parser and minifier.
-* [zig-error-handling](https://github.com/zig-utils/zig-error-handling) - A `Result(T, E)` type with mapping, chaining, and pattern matching, at no runtime cost.
+* [zig-error-handling](https://github.com/zig-utils/zig-error-handling) - A `Result(T, E)` type with mapping, chaining, and pattern matching, at no runtime cost. [Docs](https://error-handling.zig-utils.org)
 
 #### Wearables
 
@@ -67,22 +62,24 @@ Every project is written in **pure Zig**, has **zero external dependencies** unl
 
 #### Testing & Benchmarking
 
-* [zig-test-framework](https://github.com/zig-utils/zig-test-framework) - Jest and Vitest-style testing with matchers, mocks, snapshots, coverage, and watch mode.
-* [zig-benchmarks](https://github.com/zig-utils/zig-benchmarks) - High-precision benchmarking with percentile statistics and clean terminal output.
+* [zig-test-framework](https://github.com/zig-utils/zig-test-framework) - Jest and Vitest-style testing with matchers, mocks, snapshots, coverage, and watch mode. [Docs](https://test-framework.zig-utils.org)
+* [zig-benchmarks](https://github.com/zig-utils/zig-benchmarks) - High-precision benchmarking with percentile statistics and clean terminal output. [Docs](https://benchmarks.zig-utils.org)
 
 #### Release Tooling
 
-* [zig-bump](https://github.com/zig-utils/zig-bump) - Bump the version in `build.zig.zon`, with optional commit, tag, and push.
-* [zig-changelog](https://github.com/zig-utils/zig-changelog) - Generate changelogs from conventional commits, as a library or a CLI.
-* [zig-starter](https://github.com/zig-utils/zig-starter) - A library template with tests, a C ABI, a Bun binding, and prebuilt releases already set up.
+* [zig-bump](https://github.com/zig-utils/zig-bump) - Bump the version in `build.zig.zon`, with optional commit, tag, and push. [Docs](https://bump.zig-utils.org)
+* [zig-changelog](https://github.com/zig-utils/zig-changelog) - Generate changelogs from conventional commits, as a library or a CLI. [Docs](https://changelog.zig-utils.org)
+* [zig-starter](https://github.com/zig-utils/zig-starter) - A library template with tests, a C ABI, a Bun binding, and prebuilt releases already set up. [Docs](https://starter.zig-utils.org)
 
 ### Getting started
 
-Most projects can be installed through [Pantry](https://github.com/stacksjs/pantry) or the Zig package manager.
+Add a library with the Zig package manager:
 
 ```sh
-pantry add zig-regex
+zig fetch --save=regex git+https://github.com/zig-utils/zig-regex#v0.5.5
 ```
+
+Then import it in your `build.zig`:
 
 ```zig
 const regex = b.dependency("regex", .{
@@ -93,15 +90,15 @@ const regex = b.dependency("regex", .{
 exe.root_module.addImport("regex", regex.module("regex"));
 ```
 
-Refer to each repository for its module name, installation instructions, and minimum Zig version.
+Many are also published to [Pantry](https://github.com/pantry-pm/pantry), for example `pantry add zig-regex`. Check each repository for its module name, install steps, and minimum Zig version.
 
 #### Community
 
-* [Discord](https://stacksjs.com/discord) - Questions, design discussions, and release news.
-* [Repositories](https://github.com/zig-utils) - Explore every zig-utils project.
-* GitHub Issues - Bug reports, feature requests, and contribution opportunities.
+* [zig-utils Discord](https://zig-utils.org/discord) - Questions, design discussions, and release news.
+* [Stacks Discord](https://stacksjs.com/discord) - The wider community behind these projects.
+* GitHub Issues - Bug reports and feature requests, on the relevant repository.
 
-*If you are unsure where something belongs, start a discussion in [Discord](https://discord.gg/f7wBym6JF2).*
+Pull requests are welcome everywhere. *If you are unsure where something belongs, ask in Discord.*
 
 ---
 
