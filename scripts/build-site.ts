@@ -7,12 +7,13 @@
 import { rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildStaticSite } from '@stacksjs/stx'
+import { LIBRARIES } from './libraries'
 
 const result = await buildStaticSite({
   name: 'zig-utils',
   url: 'https://zig-utils.org',
   description:
-    'Fast, dependency-free Zig libraries and tools — from a JavaScript engine and a WAF down to the small pieces you reach for every day.',
+    'Fast, focused Zig libraries and tools — from a JavaScript engine and speech recognition down to the small pieces you reach for every day.',
   pagesDir: 'pages',
   publicDir: 'public',
   outDir: 'dist/site',
@@ -20,7 +21,7 @@ const result = await buildStaticSite({
     title: 'zig-utils — batteries for Zig',
     siteName: 'zig-utils',
     description:
-      'Pure Zig, zero external dependencies, MIT licensed. Nineteen libraries that compose freely and none of which require the others.',
+      `${LIBRARIES.length} open source Zig libraries, from a JavaScript engine and speech recognition to the small pieces you reach for every day.`,
   },
 })
 

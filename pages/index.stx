@@ -9,7 +9,7 @@ const sections = CATEGORIES.map(category => ({
   items: LIBRARIES.filter(lib => lib.category === category),
 }))
 
-const facts = ['Pure Zig', 'Zero external dependencies', 'MIT licensed', 'None require the others']
+const facts = ['Written in Zig', 'Open source', 'Few dependencies', 'Use only what you need']
 
 const missing = LIBRARIES.filter(lib => !CATEGORIES.includes(lib.category))
 if (missing.length > 0)
@@ -31,8 +31,8 @@ if (missing.length > 0)
         </h1>
 
         <p class="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Fast, dependency-free libraries and tools — from a JavaScript engine and a web
-          application firewall down to the small pieces you reach for every day.
+          Fast, focused libraries and tools — from a JavaScript engine and speech
+          recognition down to the small pieces you reach for every day.
         </p>
 
         <ul class="mt-8 flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ exe.root_module.addImport("regex", regex.module("regex"));</code></pre>
 
           <p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
             Most projects install through
-            <a class="underline decoration-zinc-300 underline-offset-4 hover:decoration-amber-500 dark:decoration-zinc-700" href="https://github.com/stacksjs/pantry">Pantry</a>
+            <a class="underline decoration-zinc-300 underline-offset-4 hover:decoration-amber-500 dark:decoration-zinc-700" href="https://github.com/pantry-pm/pantry">Pantry</a>
             or the Zig package manager. Check each library's docs for its exact module name and
             minimum Zig version.
           </p>
