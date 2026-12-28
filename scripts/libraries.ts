@@ -7,8 +7,7 @@
  *
  * `slug` is BOTH the documentation subdomain (`<slug>.zig-utils.org`) and the
  * `dist/` directory the built site lands in. `repo` is the GitHub repository
- * the docs are cloned from — note that these are not always `zig-<slug>` and
- * are not all in the same organisation.
+ * the docs are cloned from — note that these are not always `zig-<slug>`.
  */
 export interface Library {
   /** Documentation subdomain + dist directory name. */
@@ -21,21 +20,31 @@ export interface Library {
   tagline: string
   /** Grouping on the marketing page. */
   category: Category
+  /** False when the package is not in the Pantry registry, so no install command is shown. */
+  pantry?: false
 }
 
 export type Category =
   | 'Runtime & engines'
+  | 'AI & media'
+  | 'Search & maps'
+  | 'Networking'
   | 'Security'
   | 'Text & data'
   | 'Building applications'
+  | 'Wearables'
   | 'Testing, benchmarking & release'
 
 /** Section order on the marketing page. */
 export const CATEGORIES: Category[] = [
   'Runtime & engines',
+  'AI & media',
+  'Search & maps',
+  'Networking',
   'Security',
   'Text & data',
   'Building applications',
+  'Wearables',
   'Testing, benchmarking & release',
 ]
 
@@ -55,18 +64,102 @@ export const LIBRARIES: Library[] = [
     category: 'Runtime & engines',
   },
   {
-    slug: 'waf',
-    repo: 'zig-utils/zig-waf',
-    name: 'zig-waf',
-    tagline: 'An embeddable web application firewall targeting ModSecurity 3 / Coraza semantics.',
-    category: 'Security',
+    slug: 'ocr',
+    repo: 'zig-utils/zig-ocr',
+    name: 'zig-ocr',
+    tagline: 'OCR and handwriting recognition with a built-in trainer. Reads Kraken and Tesseract models.',
+    category: 'AI & media',
+  },
+  {
+    slug: 'speech-recognition',
+    repo: 'zig-utils/zig-speech-recognition',
+    name: 'zig-speech-recognition',
+    tagline: 'Speech-to-text that loads Whisper models directly, with streaming and word timestamps.',
+    category: 'AI & media',
+  },
+  {
+    slug: 'audio',
+    repo: 'zig-utils/zig-audio',
+    name: 'zig-audio',
+    tagline: 'Audio codecs, DSP, FFT and resampling. Reads WAV, FLAC, MP3, Ogg, M4A, WebM and more.',
+    category: 'AI & media',
+  },
+  {
+    slug: 'video',
+    repo: 'zig-utils/zig-video',
+    name: 'zig-video',
+    tagline: 'Video containers, codecs, filters, color, subtitles and streaming in one library.',
+    category: 'AI & media',
+    pantry: false,
+  },
+  {
+    slug: 'camera',
+    repo: 'zig-utils/zig-camera',
+    name: 'zig-camera',
+    tagline: 'Raspberry Pi 5 camera capture and recording on top of libcamera. Not yet measured on hardware.',
+    category: 'AI & media',
+    pantry: false,
+  },
+  {
+    slug: 'search',
+    repo: 'zig-utils/zig-search',
+    name: 'zig-search',
+    tagline: 'A disk-first full-text and vector search engine that also speaks the Typesense and Meilisearch APIs.',
+    category: 'Search & maps',
+    pantry: false,
+  },
+  {
+    slug: 'search-engine',
+    repo: 'zig-utils/zig-search-engine',
+    name: 'zig-search-engine',
+    tagline: 'Search-engine integrations for Zig services. Declare a collection as a schema.',
+    category: 'Search & maps',
+    pantry: false,
+  },
+  {
+    slug: 'routing',
+    repo: 'zig-utils/zig-routing',
+    name: 'zig-routing',
+    tagline: 'A port of the Valhalla routing engine, aiming for the same HTTP API. In early development.',
+    category: 'Search & maps',
+    pantry: false,
+  },
+  {
+    slug: 'http',
+    repo: 'zig-utils/zig-http',
+    name: 'zig-http',
+    tagline: 'An HTTP/1.1 server with one event loop per worker thread and no allocation once warm.',
+    category: 'Networking',
   },
   {
     slug: 'tls',
     repo: 'zig-utils/zig-tls',
     name: 'zig-tls',
     tagline: 'Pure Zig TLS 1.3 and 1.2 — client and server, non-blocking I/O, STARTTLS.',
+    category: 'Networking',
+  },
+  {
+    slug: 'sftp',
+    repo: 'zig-utils/zig-sftp',
+    name: 'zig-sftp',
+    tagline: 'An SFTP v3 server library and CLI with strict path confinement.',
+    category: 'Networking',
+  },
+  {
+    slug: 'anti-virus',
+    repo: 'zig-utils/zig-anti-virus',
+    name: 'zig-anti-virus',
+    tagline: 'A low-memory anti-malware engine that reads ClamAV signatures and speaks the clamd protocol.',
     category: 'Security',
+    pantry: false,
+  },
+  {
+    slug: 'waf',
+    repo: 'zig-utils/zig-waf',
+    name: 'zig-waf',
+    tagline: 'An embeddable web application firewall targeting ModSecurity 3 / Coraza semantics.',
+    category: 'Security',
+    pantry: false,
   },
   {
     slug: 'injection',
@@ -90,10 +183,10 @@ export const LIBRARIES: Library[] = [
     category: 'Text & data',
   },
   {
-    slug: 'search-engine',
-    repo: 'zig-utils/zig-search-engine',
-    name: 'zig-search-engine',
-    tagline: 'Search-engine integrations for Zig services. Declare a collection as a schema.',
+    slug: 'mime',
+    repo: 'zig-utils/zig-mime',
+    name: 'zig-mime',
+    tagline: 'A streaming, allocation-free MIME parser that tolerates malformed input.',
     category: 'Text & data',
   },
   {
@@ -125,14 +218,28 @@ export const LIBRARIES: Library[] = [
     category: 'Building applications',
   },
   {
-    // Lives in the `cwcss` organisation, not `zig-utils` — it is the Zig port
-    // of Crosswind rather than a zig-utils-native library, but it ships as part
-    // of the same collection and is documented alongside it.
+    // Formerly cwcss/zig-crosswind. The docs keep the original subdomain so
+    // existing links to crosswind.zig-utils.org still work.
     slug: 'crosswind',
-    repo: 'cwcss/zig-crosswind',
-    name: 'zig-crosswind',
-    tagline: 'A utility-first CSS engine in Zig — generates only the classes you actually use.',
+    repo: 'zig-utils/zig-css',
+    name: 'zig-css',
+    tagline: 'Tailwind-compatible utility classes to CSS in one native binary, with a CSS parser and minifier.',
     category: 'Building applications',
+  },
+  {
+    slug: 'oura',
+    repo: 'zig-utils/zig-oura',
+    name: 'zig-oura',
+    tagline: 'Oura Ring BLE authentication, history sync and event decoding. Experimental.',
+    category: 'Wearables',
+  },
+  {
+    slug: 'garmin',
+    repo: 'zig-utils/zig-garmin',
+    name: 'zig-garmin',
+    tagline: 'Garmin BLE framing, GFDI file transfer and telemetry decoding. Experimental.',
+    category: 'Wearables',
+    pantry: false,
   },
   {
     slug: 'test-framework',

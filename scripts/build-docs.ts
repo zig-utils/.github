@@ -3,8 +3,8 @@
  *
  * Each library owns its CONTENT — the `docs/` directory and README that live
  * beside its code, in its own repository. This repo owns the PRESENTATION: one
- * BunPress config generated per library from `libraries.ts`, so the nineteen
- * sites share a theme, a nav, and the analyticshq tracker without nineteen
+ * BunPress config generated per library from `libraries.ts`, so the
+ * sites share a theme, a nav, and the analyticshq tracker without separate
  * copies of the same config drifting apart.
  *
  * Sources are cloned into a temp dir (shallow, single branch). A local
@@ -75,17 +75,21 @@ async function resolveSource(lib: Library): Promise<string> {
 }
 
 /** Read `build.zig.zon` for the facts the install page has to get right. */
-function readManifest(src: string): { module: string, minZig: string, version: string } {
+function readManifest(src: string, repoName: string): { module: string, minZig: string, version: string } {
   const zon = existsSync(join(src, 'build.zig.zon')) ? readFileSync(join(src, 'build.zig.zon'), 'utf8') : ''
   const build = existsSync(join(src, 'build.zig')) ? readFileSync(join(src, 'build.zig'), 'utf8') : ''
   // The importable module name is what `addModule` registers — that is the
   // string a consumer passes to `addImport`, and it is NOT always the package
   // name in build.zig.zon (e.g. zig-search-engine registers "search-engine"
   // while the package is "search_engine").
-  const addModule = build.match(/addModule\("([^"]+)"/)
+  // A build.zig can register vendored modules before its own (zig-routing
+  // starts with "lz4"), so prefer the one named after the repository.
+  const modules = [...build.matchAll(/addModule\("([^"]+)"/g)].map(m => m[1])
+  const plain = (name: string): string => name.toLowerCase().replace(/[_-]/g, '').replace(/^zig/, '')
+  const module = modules.find(name => plain(name) === plain(repoName)) ?? modules[0]
   const pkg = zon.match(/\.name\s*=\s*[."]?([A-Za-z0-9_-]+)/)
   return {
-    module: addModule?.[1] ?? pkg?.[1] ?? '',
+    module: module ?? pkg?.[1] ?? '',
     minZig: zon.match(/\.minimum_zig_version\s*=\s*"([^"]+)"/)?.[1] ?? '',
     version: zon.match(/\.version\s*=\s*"([^"]+)"/)?.[1] ?? '',
   }
@@ -105,7 +109,7 @@ function titleFor(file: string): string {
 async function buildOne(lib: Library): Promise<boolean> {
   console.log(`\n${lib.name}`)
   const src = await resolveSource(lib)
-  const manifest = readManifest(src)
+  const manifest = readManifest(src, lib.repo.split('/')[1])
 
   // Stage the content: the library's own docs/, plus an index and an install
   // page synthesized from material that actually exists in the repo (its
@@ -123,10 +127,6 @@ async function buildOne(lib: Library): Promise<boolean> {
       pages.push(line.split('/').pop()!)
   }
 
-  // index.md — the README, minus its centred HTML banner, which renders badly
-  // outside GitHub.
-  const readmePath = ['README.md', 'readme.md'].map(f => join(src, f)).find(existsSync)
-  const readme = readmePath ? readFileSync(readmePath, 'utf8') : ''
   // The same listing BunPress uses to decide what is a page: no dot directories.
   const staged = new Set([...new Glob('**/*.md').scanSync({ cwd: stage, onlyFiles: true })])
   for (const page of staged) {
@@ -136,6 +136,10 @@ async function buildOne(lib: Library): Promise<boolean> {
     }))
   }
 
+  // index.md — the README, minus its centred HTML banner, which renders badly
+  // outside GitHub.
+  const readmePath = ['README.md', 'readme.md'].map(f => join(src, f)).find(existsSync)
+  const readme = readmePath ? readFileSync(readmePath, 'utf8') : ''
   const intro = readme
     .replace(/<p align="center">[\s\S]*?<\/p>/g, '')
     .replace(/<h1 align="center">([\s\S]*?)<\/h1>/g, '# $1')
@@ -164,13 +168,15 @@ const ${manifest.module.replace(/-/g, '_') || 'lib'} = b.dependency("${manifest.
 });
 exe.root_module.addImport("${manifest.module || lib.slug}", ${manifest.module.replace(/-/g, '_') || 'lib'}.module("${manifest.module || lib.slug}"));
 \`\`\`
-${zigLine}
-Or through [Pantry](https://github.com/stacksjs/pantry):
+${zigLine}${lib.pantry === false
+  ? ''
+  : `
+Or through [Pantry](https://github.com/pantry-pm/pantry):
 
 \`\`\`sh
 pantry add ${lib.repo.split('/')[1]}
 \`\`\`
-`)
+`}`)
 
   // api.md — generated from the library's own Zig source, so the reference
   // lists the declarations that actually exist with the doc comments as
