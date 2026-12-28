@@ -37,8 +37,12 @@ infrastructure settings:
   to ACME staging and issue untrusted certificates while reporting success.
 - **BunPress output root is `dist/<slug>/.bunpress`:** Never point `root` at
   `dist/<slug>`, or the site will serve a directory containing only `.bunpress`.
-- **Keep explicit `www` site entry:** Porkbun DNS reconciliation only walks
-  domains declared in `sites`.
+- **Keep explicit `www` site entry:** DNS reconciliation only walks domains
+  declared in `sites`.
+- **DNS is on Cloudflare, proxied:** Keep `ts-cloud` at 0.9 or newer; older
+  versions turn the proxy off on every record they update. The deploy needs the
+  `CLOUDFLARE_API_TOKEN` secret and only warns when it is missing, so check the
+  log for DNS warnings after adding a library.
 
 ## 3. Commands
 
