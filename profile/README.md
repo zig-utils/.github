@@ -17,6 +17,8 @@ Everything here is **written in Zig** and **open source**, and avoids third-part
 
 #### AI & Media
 
+* [zig-tensor](https://github.com/zig-utils/zig-tensor) - Pure-Zig tensor, quantized GEMM, Conv1d, BiLSTM, STFT/Mel, autograd, and Apple Metal runtime shared across zig-utils AI libraries.
+* [zig-tts](https://github.com/zig-utils/zig-tts) - Pure-Zig voice creation and hybrid TTS (Kokoro-82M, VITS/Piper, zero-download Klatt formant), SLERP voice blending, cloning, and Voice Designer Studio.
 * [zig-ocr](https://github.com/zig-utils/zig-ocr) - OCR and handwriting recognition with a built-in trainer. Reads Kraken and Tesseract models, and exports hOCR, ALTO, and PageXML.
 * [zig-speech-recognition](https://github.com/zig-utils/zig-speech-recognition) - Speech-to-text that loads Whisper models directly, with streaming, word timestamps, LoRA training, and an OpenAI-compatible server.
 * [zig-audio](https://github.com/zig-utils/zig-audio) - Audio codecs, DSP, FFT, and resampling. Reads WAV, FLAC, MP3, Ogg, M4A, WebM, and more.

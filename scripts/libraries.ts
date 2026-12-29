@@ -64,6 +64,22 @@ export const LIBRARIES: Library[] = [
     category: 'Runtime & engines',
   },
   {
+    slug: 'tensor',
+    repo: 'zig-utils/zig-tensor',
+    name: 'zig-tensor',
+    tagline: 'Pure-Zig tensor, quantized GEMM, Conv1d, BiLSTM, STFT/Mel, autograd, and Apple Metal runtime shared across zig-utils AI libraries.',
+    category: 'AI & media',
+    pantry: false,
+  },
+  {
+    slug: 'tts',
+    repo: 'zig-utils/zig-tts',
+    name: 'zig-tts',
+    tagline: 'Pure-Zig voice creation and hybrid TTS (Kokoro-82M, VITS/Piper, zero-download Klatt formant, SLERP voice blending, cloning, and Voice Designer Studio).',
+    category: 'AI & media',
+    pantry: false,
+  },
+  {
     slug: 'ocr',
     repo: 'zig-utils/zig-ocr',
     name: 'zig-ocr',
